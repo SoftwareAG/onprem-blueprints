@@ -17,7 +17,8 @@ provision the VMs, storage, and network shown in the diagrams and install the Ad
 ## Architecture Layers
 - **Web layer (Natural OpenAPI Server, Natural Availability Server):** the Natural
   OpenAPI Server publishes selected Natural subprograms as OpenAPI-described REST
-  services over **HTTPS**, secured with OIDC. In the Distributed shape, the Natural
+  services over **HTTPS**; callers present OIDC bearer tokens, which the Natural
+  Subprogram Server validates. In the Distributed shape, the Natural
   Availability Server (NAS) serves browser users over **HTTPS**.
 - **Application layer (Natural):** the Natural runtime and applications — Natural,
   Natural Security, Natural Batch, NDV (Natural Development Server), the **Natural
@@ -51,8 +52,10 @@ changes to the Natural code.
   OpenAPI specification that client teams can use to generate code and test.
 - **No code changes:** existing business logic stays in Natural. The server maps the
   subprogram parameters to JSON request and response bodies.
-- **Secure by default:** HTTPS for transport and OIDC for authentication, integrated
-  with the customer's identity provider (e.g. Active Directory federation, Keycloak).
+- **Secure by default:** HTTPS for transport. The server does not authenticate
+  callers itself: it passes the caller's OIDC bearer token (from the customer's
+  identity provider, e.g. Active Directory federation, Keycloak) with each call to the
+  Natural Subprogram Server.
 - **Integration ready:** can sit behind an existing API gateway or reverse proxy for
   rate limiting, versioning, and a developer portal.
 
@@ -66,6 +69,9 @@ by remote callers.
   over **ADATCP/S**, like any other Natural workload.
 - **Independent sizing:** the number of server processes can be tuned to API demand
   without affecting online users.
+- **Authentication and impersonation:** validates the caller's token passed on by the
+  Natural OpenAPI Server and runs each subprogram as the impersonated Natural user,
+  with Natural Security applied.
 
 ## Infrastructure & Security Resources
 - **Linux VMs (RedHat/SUSE)** – compute hosting the web, application, and data
@@ -98,6 +104,4 @@ published):
 
 ## Intended Use
 Development, prototyping, API enablement pilots, and small production workloads. For
-high availability and fault tolerance, use the Resilient HA blueprint; for
-container-native deployments, use the container blueprints (Docker Compose, Helm,
-Operator).
+high availability and fault tolerance, use the Resilient HA blueprint.

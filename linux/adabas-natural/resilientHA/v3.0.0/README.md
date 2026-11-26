@@ -29,7 +29,8 @@ an internal firewall separates the DMZ from the workload network.
 - **Web tier (Natural OpenAPI Server, Natural Availability Server):** in each of
   Sites A and B, one Linux VM runs the **Natural OpenAPI Server** and one runs the
   **Natural Availability Server**. The OpenAPI Server publishes Natural subprograms
-  as OpenAPI-described REST services, secured with OIDC. The Natural Availability
+  as OpenAPI-described REST services; callers present OIDC bearer tokens, which the
+  Natural Subprogram Server validates. The Natural Availability
   Server replicas run in HA mode and share session/state through a **Redis
   Enterprise Cluster**, so they operate active-active.
 - **Application tier (Natural):** an **internal HA load balancer** distributes calls
@@ -121,6 +122,8 @@ by remote callers such as the Natural OpenAPI Server.
   processes, separate from interactive Natural Availability Server sessions.
 - **Elastic capacity:** add application nodes or server processes to scale API
   throughput without changing the application.
+- **Authentication and impersonation:** validates the caller's token passed on by the
+  Natural OpenAPI Server and runs each subprogram as the impersonated Natural user.
 - **Consistent security:** Natural Security rules apply to subprograms run through the
   server, just as they do for online users.
 
@@ -134,8 +137,9 @@ changes to the Natural code.
   instance behind the HA load balancer can serve traffic at the same time.
 - **Non-disruptive operations:** take individual instances out of the load balancer
   pool for updates without an API outage.
-- **Secure by default:** HTTPS for transport and OIDC for authentication, integrated
-  with the customer's identity provider.
+- **Secure by default:** HTTPS for transport. The server does not authenticate
+  callers itself: it passes the caller's OIDC bearer token (from the customer's
+  identity provider) with each call to the Natural Subprogram Server.
 - **Integration ready:** can sit behind an existing API gateway for rate limiting,
   versioning, and a developer portal.
 
@@ -204,5 +208,4 @@ locally and are not published).
 ## Intended Use
 Production workloads requiring high availability, business continuity, disaster
 recovery, and highly available API access to Natural business logic. For simpler
-development setups use the Basic blueprint; for container-native deployments use the
-container blueprints (Docker Compose, Helm, Operator).
+development setups use the Basic blueprint.

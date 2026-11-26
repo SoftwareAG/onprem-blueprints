@@ -122,6 +122,4 @@ See the `docs` folder:
 
 ## Intended Use
 Production workloads requiring high availability, business continuity, and disaster
-recovery. For simpler development setups use the Basic blueprint; for
-container-native deployments use the container blueprints (Docker Compose, Helm,
-Operator).
+recovery. For simpler development setups use the Basic blueprint.

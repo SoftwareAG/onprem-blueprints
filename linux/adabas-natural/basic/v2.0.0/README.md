@@ -42,5 +42,4 @@ See the `docs` folder:
 
 ## Intended Use
 Development, prototyping, and small production workloads. For high availability and
-fault tolerance, use the Resilient HA blueprint; for container-native deployments,
-use the container blueprints (Docker Compose, Helm, Operator).
+fault tolerance, use the Resilient HA blueprint.
