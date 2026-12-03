@@ -19,11 +19,12 @@ provision the VMs, storage, and network shown in the diagrams and install the Ad
   OpenAPI Server publishes selected Natural subprograms as OpenAPI-described REST
   services over **HTTPS**; callers present OIDC bearer tokens, which the Natural
   Subprogram Server validates. In the Distributed shape, the Natural
-  Availability Server (NAS) serves browser users over **HTTPS**.
+  Availability Server (NHA) serves browser users over **HTTPS**.
 - **Application layer (Natural):** the Natural runtime and applications — Natural,
-  Natural Security, Natural Batch, NDV (Natural Development Server), the **Natural
-  Subprogram Server** and, in the Distributed shape, Natural Web I/O (NWO), which
-  serves the NAS — reachable by the web layer and developer tooling.
+  Natural Security, Natural Batch, the **Natural Subprogram Server**, NDV (Natural
+  Development Server) in the Development shape and, in the Distributed shape, Natural
+  Web I/O (NWO), which serves the Natural Availability Server — reachable by the web layer and, in the
+  Development shape, developer tooling.
 - **Data layer (Adabas):** the Adabas database with Adabas Encryption for Linux
   (AEL), the Adabas REST Server, and Adabas Manager. Database containers
   (ASSO · DATA · WORK · PLOG) are held on SAN / block storage.
@@ -36,11 +37,13 @@ The Basic blueprint supports two shapes:
 - **Distributed:** two Linux VMs. The application VM co-hosts the web layer — the
   Natural OpenAPI Server and the Natural Availability Server (browser users over
   **HTTPS**) — with the Natural application layer: the Natural Subprogram Server
-  (called by the OpenAPI Server), NWO (serving the NAS), NDV, Natural, and Natural
-  Security. The data VM runs Adabas (AEL), the Adabas REST Server, Adabas Manager, and
+  (called by the OpenAPI Server), NWO (serving the Natural Availability Server), Natural, and Natural
+  Security. NDV is not part of this shape; development happens in the Development
+  shape. The data VM runs Adabas (AEL), the Adabas REST Server, Adabas Manager, and
   Natural Batch, so the Natural and Adabas layers can be sized, secured, and
-  maintained independently. The two VMs communicate over **ADATCP/S**. A single NAS instance needs no shared session store;
-  for multiple NAS replicas and failover, use the Resilient HA blueprint.
+  maintained independently. The two VMs communicate over **ADATCP/S**. A single Natural Availability Server
+  instance needs no shared session store; for multiple Natural Availability Server
+  replicas and failover, use the Resilient HA blueprint.
 
 ## Key New Products
 

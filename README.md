@@ -78,7 +78,7 @@ Linux-based deployment for getting started quickly. Every layer, including the N
 
 - **Development, single instance.** All layers on one VM, including the Natural Development Server (NDV) for NaturalONE. Developers connect with terminal emulation over SSH, NaturalONE / NJX over TLS, and browsers or API clients over HTTPS.
 - **Distributed.** Two VMs, so each layer can be sized, secured and maintained on its own:
-  - **Application VM:** the Natural OpenAPI Server with the Natural Subprogram Server behind it; the Natural Availability Server with Natural Web I/O behind it; NDV, Natural Security and Natural.
+  - **Application VM:** the Natural OpenAPI Server with the Natural Subprogram Server behind it; the Natural Availability Server with Natural Web I/O behind it; Natural Security and Natural. There is no NDV; development happens in the Development variant.
   - **Data VM:** Adabas with Adabas Encryption for Linux (AEL), the Adabas REST Server, Adabas Manager and Natural Batch.
 
   The two VMs communicate over ADATCP/S. A single Natural Availability Server needs no shared session store.
